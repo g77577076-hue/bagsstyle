@@ -176,6 +176,9 @@ p{margin:0 0 calc(var(--sp)*2)}
 .foot-legal p{margin:0 0 8px}
 
 @media (max-width:640px){
+  .cmp{min-width:0;font-size:12px}
+  .cmp th,.cmp td{padding:8px 6px}
+  .cmp thead th{font-size:11px}
   .brand-en{display:none}
   .brand-ar{font-size:17px;white-space:nowrap}
   .head-in{min-height:60px;gap:12px;flex-wrap:nowrap}
