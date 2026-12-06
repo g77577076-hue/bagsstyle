@@ -1,3 +1,6 @@
 User-agent: *
 Allow: /
+
+# ملخص الموقع للنماذج اللغوية
+# https://g77577076-hue.github.io/bagsstyle/llms.txt
 Sitemap: https://g77577076-hue.github.io/bagsstyle/sitemap.xml

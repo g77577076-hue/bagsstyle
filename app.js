@@ -15,3 +15,17 @@ document.querySelectorAll('.thumbs button').forEach(function(b){
     document.querySelectorAll('.thumbs button').forEach(function(x){x.setAttribute('aria-current',x===b?'true':'false')});
   });
 });
+document.querySelectorAll('a[data-item-id]').forEach(function(a){
+  a.addEventListener('click',function(){
+    if(typeof gtag!=='function') return;
+    gtag('event','select_item',{
+      item_list_name:'amazon-picks',
+      items:[{
+        item_id:a.getAttribute('data-item-id'),
+        item_name:a.getAttribute('data-item-name')||'',
+        item_brand:a.getAttribute('data-item-brand')||'',
+        price:parseFloat(a.getAttribute('data-item-price')||'0')
+      }]
+    });
+  });
+});
