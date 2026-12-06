@@ -150,6 +150,16 @@ p{margin:0 0 calc(var(--sp)*2)}
 .foot-legal{border-top:1px solid var(--line);margin-top:calc(var(--sp)*4);padding-top:calc(var(--sp)*3);font-size:var(--fs-sm);color:var(--muted)}
 .foot-legal p{margin:0 0 8px}
 
+@media (max-width:640px){
+  .brand-en{display:none}
+  .brand-ar{font-size:17px;white-space:nowrap}
+  .head-in{min-height:60px;gap:12px;flex-wrap:nowrap}
+  .nav{gap:12px;font-size:12px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+  .nav::-webkit-scrollbar{display:none}
+  .crumbs{flex-wrap:nowrap;overflow-x:auto;white-space:nowrap;scrollbar-width:none}
+  .crumbs::-webkit-scrollbar{display:none}
+  .hero-meta{gap:12px}
+}
 @media (max-width:860px){
   .product{grid-template-columns:1fr;gap:calc(var(--sp)*3)}
   .gallery{position:static}
