@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://g77577076-hue.github.io/bagsstyle/sitemap.xml
