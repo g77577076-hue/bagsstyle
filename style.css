@@ -35,7 +35,7 @@ p{margin:0 0 calc(var(--sp)*2)}
 /* header */
 .site-head{position:sticky;top:0;z-index:50;background:rgba(11,11,13,.88);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
 .head-in{display:flex;align-items:center;justify-content:space-between;gap:16px;min-height:72px}
-.brand{display:flex;align-items:baseline;gap:10px}
+.brand{display:flex;align-items:center;gap:10px;min-width:0}.brand-mark{width:48px;height:48px;flex:0 0 48px;object-fit:contain}.brand-name{display:flex;align-items:baseline;gap:10px;min-width:0}
 .brand-ar{font-weight:700;font-size:var(--fs-lg);letter-spacing:.2px}
 .brand-en{font-family:var(--f-body);font-size:var(--fs-xs);color:var(--accent);letter-spacing:1px;font-weight:600}
 .nav{display:flex;gap:calc(var(--sp)*3);font-size:var(--fs-sm);color:var(--muted)}
@@ -170,7 +170,7 @@ p{margin:0 0 calc(var(--sp)*2)}
 /* footer */
 .site-foot{border-top:1px solid var(--line);margin-top:calc(var(--sp)*6);padding:calc(var(--sp)*6) 0 calc(var(--sp)*4);background:#0A0A0C}
 .foot-in{display:flex;justify-content:space-between;gap:calc(var(--sp)*4);flex-wrap:wrap}
-.foot-brand{max-width:46ch}
+.foot-brand{max-width:46ch}.foot-brand-lockup{display:flex;align-items:center;gap:12px;margin-bottom:12px}.foot-mark{width:56px;height:56px;flex:0 0 56px;object-fit:contain}.foot-brand-lockup .brand-ar{font-size:var(--fs-lg)}
 .foot-nav{display:flex;flex-direction:column;gap:8px;font-size:var(--fs-sm);color:var(--muted)}
 .foot-legal{border-top:1px solid var(--line);margin-top:calc(var(--sp)*4);padding-top:calc(var(--sp)*3);font-size:var(--fs-sm);color:var(--muted)}
 .foot-legal p{margin:0 0 8px}
@@ -181,6 +181,8 @@ p{margin:0 0 calc(var(--sp)*2)}
   .cmp thead th{font-size:11px}
   .brand-en{display:none}
   .brand-ar{font-size:17px;white-space:nowrap}
+  .brand-mark{width:40px;height:40px;flex-basis:40px}
+  .brand{gap:7px}
   .head-in{min-height:60px;gap:12px;flex-wrap:nowrap}
   .nav{gap:12px;font-size:12px;white-space:nowrap;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
   .nav::-webkit-scrollbar{display:none}
