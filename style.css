@@ -247,3 +247,4 @@ body.lb-open{overflow:hidden}
 .gmain{position:relative;touch-action:pan-y;transition:transform .18s ease}
 .gmain:active{transition:none}
 .gcount{position:absolute;bottom:10px;inset-inline-start:12px;background:rgba(11,11,13,.8);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 10px;font-size:12px;direction:ltr;font-variant-numeric:tabular-nums;pointer-events:none;z-index:2}
+.gmain img{-webkit-user-drag:none;user-select:none;-webkit-user-select:none}
