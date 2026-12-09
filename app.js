@@ -78,6 +78,7 @@
     var lbCount = lb.querySelector('.lb-count');
     var lbStrip = lb.querySelector('.lb-strip');
     var stage = lb.querySelector('.lb-stage');
+    var gcountEl = null;
 
     srcs.forEach(function (src, i) {
       var b = document.createElement('button');
@@ -124,6 +125,7 @@
       idx = (i + srcs.length) % srcs.length;
       lbImg.src = srcs[idx];
       lbCount.textContent = (idx + 1) + ' / ' + srcs.length;
+      if (gcountEl) gcountEl.textContent = (idx + 1) + ' / ' + srcs.length;
       resetZoom();
       [].forEach.call(lbStrip.children, function (b, j) {
         b.setAttribute('aria-current', j === idx ? 'true' : 'false');
@@ -241,6 +243,46 @@
     thumbBtns.forEach(function (b, i) {
       b.addEventListener('click', function () { show(i); });
     });
+
+    /* in-page swipe/drag on the main image */
+    var gmain = mainImg.parentElement;
+    var gx = 0, gy = 0, gdown = false, gswiped = false, gdragging = false;
+
+    gcountEl = document.createElement('span');
+    gcountEl.className = 'gcount';
+    gcountEl.setAttribute('aria-hidden', 'true');
+    gcountEl.textContent = (idx + 1) + ' / ' + srcs.length;
+    gmain.appendChild(gcountEl);
+
+    gmain.addEventListener('pointerdown', function (e) {
+      if (e.button !== undefined && e.button !== 0) return;
+      gdown = true; gswiped = false; gdragging = false; gx = e.clientX; gy = e.clientY;
+    });
+
+    gmain.addEventListener('pointermove', function (e) {
+      if (!gdown) return;
+      var dx = e.clientX - gx, dy = e.clientY - gy;
+      if (!gdragging && Math.abs(dx) > 10 && Math.abs(dx) > Math.abs(dy)) { gdragging = true; }
+      if (!gdragging) return;
+      e.preventDefault();
+      gmain.style.transform = 'translateX(' + Math.max(-48, Math.min(48, dx * 0.35)) + 'px)';
+    });
+
+    function gEnd(e) {
+      if (!gdown) return;
+      gdown = false;
+      var dx = (e && e.clientX !== undefined ? e.clientX : gx) - gx;
+      gmain.style.transform = '';
+      if (gdragging && Math.abs(dx) > 40) { gswiped = true; show(idx + (dx < 0 ? 1 : -1)); }
+      gdragging = false;
+    }
+    gmain.addEventListener('pointerup', gEnd);
+    gmain.addEventListener('pointercancel', function () { gdown = false; gdragging = false; gmain.style.transform = ''; });
+
+    /* a swipe must not also open the lightbox */
+    gmain.addEventListener('click', function (e) {
+      if (gswiped) { e.stopPropagation(); e.preventDefault(); gswiped = false; }
+    }, true);
 
     apply();
   }
