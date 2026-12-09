@@ -246,6 +246,8 @@
 
     /* in-page swipe/drag on the main image */
     var gmain = mainImg.parentElement;
+    mainImg.draggable = false;
+    mainImg.style.webkitUserDrag = 'none';
     var gx = 0, gy = 0, gdown = false, gswiped = false, gdragging = false;
 
     gcountEl = document.createElement('span');
