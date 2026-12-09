@@ -242,3 +242,8 @@ body.lb-open{overflow:hidden}
   .lb-prev,.lb-next{width:38px;height:38px;font-size:20px}
 }
 @media (max-width:430px){.wrap{padding-inline:14px}.nav{gap:14px;font-size:12.5px}}
+
+/* gallery: in-page swipe + counter */
+.gmain{position:relative;touch-action:pan-y;transition:transform .18s ease}
+.gmain:active{transition:none}
+.gcount{position:absolute;bottom:10px;inset-inline-start:12px;background:rgba(11,11,13,.8);border:1px solid var(--line);color:var(--muted);border-radius:999px;padding:3px 10px;font-size:12px;direction:ltr;font-variant-numeric:tabular-nums;pointer-events:none;z-index:2}
