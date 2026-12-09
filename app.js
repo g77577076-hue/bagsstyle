@@ -68,8 +68,8 @@
       '<button type="button" class="lb-close" aria-label="إغلاق الصور">✕</button></div>' +
       '<div class="lb-stage">' +
       '<img class="lb-img" alt="" draggable="false">' +
-      '<button type="button" class="lb-prev" aria-label="الصورة السابقة">‹</button>' +
-      '<button type="button" class="lb-next" aria-label="الصورة التالية">›</button>' +
+      '<button type="button" class="lb-prev" aria-label="الصورة التالية">‹</button>' +
+      '<button type="button" class="lb-next" aria-label="الصورة السابقة">›</button>' +
       '<p class="lb-hint">دبل تاتش أو إصبعين للتكبير</p>' +
       '</div><div class="lb-strip"></div>';
     document.body.appendChild(lb);
@@ -152,8 +152,9 @@
     mainImg.parentElement.classList.add('zoomable');
     mainImg.parentElement.addEventListener('click', function () { open(idx); });
     lb.querySelector('.lb-close').addEventListener('click', close);
-    lb.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
-    lb.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    /* RTL: the left (start) arrow advances, the right arrow goes back — matches swipe and keyboard */
+    lb.querySelector('.lb-prev').addEventListener('click', function (e) { e.stopPropagation(); show(idx + 1); });
+    lb.querySelector('.lb-next').addEventListener('click', function (e) { e.stopPropagation(); show(idx - 1); });
 
     /* swipe / drag / pinch */
     var pointers = {}, startDist = 0, startScale = 1, dragging = false, sx = 0, sy = 0, moved = 0;
